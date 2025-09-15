@@ -1,93 +1,122 @@
-# 🌐 Starter Kits (Next.js Baseline)
+# 📐Architecture (Next.js Baseline)
 
-## 📖 Overview
+## 🌐 Philosophy
 
-All starter kits in this repo are built with **Next.js + TypeScript** as the baseline.  
-Other technologies are **pluggable choices**, not defaults:
-
-- **Database** → MongoDB Atlas **||** Postgres Neon
-- **Services** → Monolithic Next.js APIs **||** Microservices (FastAPI)
-
-This keeps the core predictable while letting each kit evolve based on its **form factor** (mobile-first, desktop-first, responsive).
+- **Next.js** is the **constant core** across all starter kits.
+- Databases and services are **pluggable enums** (choices, not defaults):
+  - **Database:** MongoDB Atlas **||** Postgres Neon
+  - **Services:** Next.js API routes **||** FastAPI microservices
+- Kits are specialized **shells** (mobile-first, desktop-first, responsive), built on this same foundation.
 
 ---
 
-## 🧩 Kits Overview
+## 🏗️ Layered Model
 
-### 📱 SKMF → _Mobile-First_
+### 1. **Core Layer**
 
-- **Layout:** bottom nav + modal/drawer actions
-- **Auth:** JWT → OTP login (Iteration 2)
-- **Use case:** apps like SecureGate  
-  👉 [Go to SKMF](./SKMF/README.md)
+- Framework: **Next.js + TypeScript**
+- Styling: **TailwindCSS + ShadCN**
+- State Mgmt: **Zustand (later iterations)**
+- Deployment: **Vercel**
 
----
-
-### 💻 SKDF → _Desktop-First_
-
-- **Layout:** 3-panel dashboard shell (nav, content, utility)
-- **Auth:** JWT → OAuth providers (Iteration 2)
-- **Use case:** apps like ChunkyAI  
-  👉 [Go to SKDF](./SKDF/README.md)
+✅ Always present in **SKMF, SKDF, SKRF**
 
 ---
 
-### 🔀 SKRF → _Responsive_
+### 2. **Database Layer**
 
-- **Layout:** adaptive → bottom nav (mobile), sidebars (desktop)
-- **Auth:** JWT → OTP + OAuth
-- **Modules:** collaboration (invite, accept/decline, activity log)
-- **Use case:** event & team management apps  
-  👉 [Go to SKRF](./SKRF/README.md)
+- **Atlas (MongoDB)** → flexible schema, rapid prototyping.
+- **Neon (Postgres)** → structured schema, relational logic, scalability.
 
----
-
-## ⚙️ Core Philosophy
-
-Every kit has:
-
-- **Baseline:** Next.js + TypeScript + TailwindCSS + ShadCN
-- **Auth:** JWT in Iteration 1 → expands per kit (OTP, OAuth)
-- **Profile:** CRUD endpoints + UI
-- **Settings:** preferences + RBAC-ready
-
-**Optional weights (enum-like choices):**
-
-- **DB:** `Atlas || Neon`
-- **Services:** `Next.js API Routes || FastAPI`
+📌 Enum choice: `Atlas || Neon`  
+No one is default → pick based on project.
 
 ---
 
-## 🛣️ Iteration Roadmap
+### 3. **Services Layer**
 
-1. **Iteration 1** → Common core (JWT, profile CRUD, settings, baseline layouts)
-2. **Iteration 2** → Auth variations
-   - SKMF → OTP
-   - SKDF → OAuth
-   - SKRF → both
-3. **Iteration 3** → RBAC + protected routes
-4. **Iteration 4** → Kit-specific modules (collab, notifications, teams)
-5. **Iteration 6+** → Scale infra (`Neon`, `FastAPI microservices`)
+- **Next.js API routes** → simplest, monolithic, fullstack-in-one.
+- **FastAPI microservices** → modular, scalable, service-oriented.
+
+📌 Enum choice: `Next.js API || FastAPI`  
+Transition when projects need **separation of concerns**.
 
 ---
 
-## 📂 Repo Structure
+### 4. **Kit Layer**
+
+- **SKMF (Mobile-First)**
+
+  - Layout: bottom nav
+  - Auth: JWT → OTP
+  - DB: `Atlas || Neon`
+  - Services: `Next.js API || FastAPI`
+
+- **SKDF (Desktop-First)**
+
+  - Layout: 3-panel dashboard
+  - Auth: JWT → OAuth
+  - DB: `Atlas || Neon`
+  - Services: `Next.js API || FastAPI`
+
+- **SKRF (Responsive)**
+  - Layout: adaptive shell (mobile = bottom nav, desktop = sidebars)
+  - Auth: JWT → OTP + OAuth
+  - DB: `Atlas || Neon`
+  - Services: `Next.js API || FastAPI`
+
+---
+
+## 🔄 Iteration Path
+
+### **Iteration 1 → Core Foundation**
+
+- Next.js baseline
+- JWT auth
+- Profile CRUD + settings
+- Baseline layouts per kit
+
+### **Iteration 2 → Auth Variants**
+
+- SKMF → OTP login
+- SKDF → OAuth providers
+- SKRF → OTP + OAuth
+
+### **Iteration 3 → RBAC**
+
+- Role-based access (admin, member, guest)
+- API + UI route guards
+
+### **Iteration 4 → Kit-Specific Modules**
+
+- SKMF → Notifications (mobile UX)
+- SKDF → Workspaces/teams (desktop UX)
+- SKRF → Collaboration (invite, accept/decline, activity feed)
+
+### **Iteration 5+ → Infrastructure Scale**
+
+- DB shift: `Atlas → Neon` (if needed)
+- Services shift: `Next.js API → FastAPI microservices`
+- Shared utils extracted into **core packages**
+
+---
+
+## 📦 Deployment Flow
+
+- Dev: local Next.js server (`pnpm dev`)
+- Prod: deploy to **Vercel**
+- DB connection: Atlas/Neon via `.env.local`
+- Optional: attach FastAPI microservices via Railway/Render/Docker
+
+---
+
+## 🗺️ Visual Summary
 
 ```
 
-/starter-kits
-/SKMF -> Mobile-first starter kit (Next.js baseline)
-/SKDF -> Desktop-first starter kit (Next.js baseline)
-/SKRF -> Responsive starter kit (Next.js baseline)
-/docs -> Shared documentation, architecture notes
-README.md (this file)
+Next.js (core)
+├── Atlas || Neon (database choice)
+├── API Routes || FastAPI (services choice)
+└── SKMF || SKDF || SKRF (kit shells)
 
 ```
-
----
-
-## 📦 Deployment
-
-- **Platform:** Vercel (1-click deploy, optimal for Next.js)
-- **Config:** `.env.local` with DB + auth secrets
-- **Scalability:** extract core into reusable packages when moving toward MVP
